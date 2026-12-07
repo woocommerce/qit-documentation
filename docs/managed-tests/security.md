@@ -82,11 +82,16 @@ Occasionally, a rule may flag a scenario that you believe is not genuinely insec
   ```php
   // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
   ```  
-  For SemGrep errors, add:  
+  For SemGrep errors, add this to the end of the reported line:  
   ```php
-  // nosemgrep
+  // nosemgrep: rule-id
   ```
-  Replace `rule-id` with the relevant SemGrep rule name.
+  Replace `rule-id` with the SemGrep rule ID shown in the report. A bare `// nosemgrep` also works, but it hides every SemGrep rule on that line.
+
+  Some SemGrep rules combine several checks, and their rule ID on its own does not suppress the finding. For these, the report message gives the exact comment to use, for example:  
+  ```php
+  // nosemgrep: audit.php.wp.security.xss.shortcode-attr, shortcode-callback
+  ```
 
   For gitleaks detections, add:
   ```php
