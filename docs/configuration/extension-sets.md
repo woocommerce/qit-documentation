@@ -19,7 +19,7 @@ Popular WooCommerce extensions. The WooCommerce Marketplace uses this set for th
 
 ### `popular-plugins`
 
-Popular WordPress.org plugins that stores run next to WooCommerce. The list is curated from the [WordPress.org popular plugins](https://wordpress.org/plugins/browse/popular/), with one plugin per category.
+Popular WordPress.org plugins that stores run next to WooCommerce. Most are picked from the [WordPress.org popular plugins](https://wordpress.org/plugins/browse/popular/), with one plugin per category. `facebook-for-woocommerce` is not on that list. It is included because it has caused compatibility problems before.
 
 | Source | Plugins |
 | -- | -- |
@@ -50,7 +50,9 @@ qit run:activation --help
 ## Things to know
 
 - **Tests with an extension set run on QIT servers**, not in a local environment. Options that only apply to local runs cannot be combined with `--extension_set`, and the CLI stops with an error that names them.
-- **Sets are defined by QIT.** You cannot define your own set in `qit.json`, and `qit.json` has no `extension_set` property. To test with your own list of plugins, pass each one with `--plugin`, or list them under `plugins` in an [environment](environments.md).
+- **Sets are defined by QIT.** You cannot define your own set in `qit.json`, and `qit.json` has no `extension_set` property.
+- **`--plugin` and environment `plugins` do not work with a set.** The CLI stops with an error if you pass `--plugin` with `--extension_set`. Plugins listed under `plugins` in an [environment](environments.md) are not installed in a run that uses a set, and no error is shown. To test with only your own list of plugins, use them without `--extension_set`.
+- **`run:woo-e2e` and `run:woo-api` can add plugins to a set.** Pass `--additional_plugins` with a comma-separated list, and QIT installs those plugins as well as the set. `run:activation` does not have this option.
 - **An unknown set name is an error.** The CLI prints the sets that are available.
 
 ## Related Topics
