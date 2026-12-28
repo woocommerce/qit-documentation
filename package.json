@@ -35,6 +35,9 @@
         "@docusaurus/core": {
             "tinypool": "^2.1.2"
         },
+        "cheerio": {
+            "parse5": "8.1.1"
+        },
         "chevrotain": {
             "lodash-es": "^4.18.1"
         },
