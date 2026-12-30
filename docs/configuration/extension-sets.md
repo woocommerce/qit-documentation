@@ -52,8 +52,32 @@ qit run:activation --help
 - **Tests with an extension set run on QIT servers**, not in a local environment. Options that only apply to local runs cannot be combined with `--extension_set`, and the CLI stops with an error that names them.
 - **Sets are defined by QIT.** You cannot define your own set in `qit.json`, and `qit.json` has no `extension_set` property.
 - **`--plugin` and environment `plugins` do not work with a set.** The CLI stops with an error if you pass `--plugin` with `--extension_set`. Plugins listed under `plugins` in an [environment](environments.md) are not installed in a run that uses a set, and no error is shown. To test with only your own list of plugins, use them without `--extension_set`.
-- **`run:woo-e2e` and `run:woo-api` can add plugins to a set.** Pass `--additional_plugins` with a comma-separated list, and QIT installs those plugins as well as the set. `run:activation` does not have this option.
+- **You can add plugins to a set from a `qit.json` profile.** See [Adding plugins to a set](#adding-plugins-to-a-set). These commands have no `--additional_plugins` option, so it cannot be done from the command line.
 - **An unknown set name is an error.** The CLI prints the sets that are available.
+
+## Adding plugins to a set
+
+To install more plugins next to a set, list them under `additional_plugins` in a `qit.json` [profile](profiles.md). This works for `run:activation`, `run:woo-e2e` and `run:woo-api`.
+
+```json
+{
+  "test_types": {
+    "activation": {
+      "default": {
+        "additional_plugins": ["woocommerce-bookings", "contact-form-7"]
+      }
+    }
+  }
+}
+```
+
+Each entry is a WordPress.org plugin slug, a WooCommerce.com product slug or a WooCommerce.com product ID. Then run the test with the set:
+
+```qitbash
+qit run:activation my-extension --extension_set=popular-plugins
+```
+
+QIT installs the plugins in the set and the plugins in the profile.
 
 ## Related Topics
 
